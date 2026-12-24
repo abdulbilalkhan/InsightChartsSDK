@@ -1,0 +1,1 @@
+# The SDK does not use reflection or require consumer keep rules by default.

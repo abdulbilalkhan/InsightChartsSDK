@@ -190,7 +190,7 @@ public class InsightChartView @JvmOverloads constructor(
                 val n = s.entries.size
                 s.entries.forEachIndexed { i, e ->
                     val x = if (n == 1) r.centerX() else r.left + r.width() * i / (n - 1)
-                    val max = series.flatMap { it.entries }.maxOfOrNull { it.value }.coerceAtLeast(1f)
+                    val max = (series.flatMap { it.entries }.maxOfOrNull { it.value } ?: 1f).coerceAtLeast(1f)
                     val y = r.bottom - e.value / max * r.height()
                     val d = hypot(event.x - x, event.y - y)
                     if (d < distance) { distance = d; best = si to i }
